@@ -1,0 +1,1 @@
+"""Evaluate image KNN classifier."""
