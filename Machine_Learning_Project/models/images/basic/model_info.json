@@ -1,0 +1,20 @@
+{
+  "classes": [
+    "daisy",
+    "dandelion",
+    "rose",
+    "sunflower",
+    "tulip"
+  ],
+  "best_C": 0.001,
+  "best_k": 5,
+  "knn_weights": "distance",
+  "knn_metric": "cosine",
+  "best_n_clusters": 15,
+  "test_accuracy": {
+    "Logistic Regression": 0.5216049382716049,
+    "KNN": 0.4984567901234568,
+    "K-Means": 0.3333333333333333
+  },
+  "notes": "Retrained on processed features (balanced class weights; tuned on validation)."
+}
