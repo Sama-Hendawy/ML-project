@@ -45,16 +45,38 @@ def render():
         st.error(f"Could not load text models: {exc}")
         return
 
-    message = st.text_area("Type an SMS message", "Congratulations! You won a $1000 gift card. Claim now!")
+    info = assets.get("info", {})
+    acc = info.get("test_accuracy", {})
+    if acc:
+        st.caption("Saved test accuracy: " + " | ".join(f"{k}: {v:.2%}" for k, v in acc.items()))
+
+    message = st.text_area("Type an SMS/email message", "Congratulations! You won a $1000 gift card. Claim now!")
     if st.button("Classify", type="primary"):
         try:
             cleaned = clean_text(message)
             X = assets["vectorizer"].transform([cleaned])
             labels = {0: "Ham", 1: "Spam"}
+
+            lr_pred = int(assets["lr"].predict(X)[0])
+            svm_pred = int(assets["svm"].predict(X)[0])
+            vote_pred = int(assets["voting"].predict(X)[0])
+
+            # LR probability gives a useful confidence signal.
+            lr_proba = assets["lr"].predict_proba(X)[0]
+            spam_prob = float(lr_proba[1])
+
             col1, col2, col3 = st.columns(3)
-            col1.metric("Logistic Regression", labels[int(assets["lr"].predict(X)[0])])
-            col2.metric("Linear SVM", labels[int(assets["svm"].predict(X)[0])])
-            col3.metric("Voting ensemble", labels[int(assets["voting"].predict(X)[0])])
+            col1.metric("Logistic Regression", labels[lr_pred], f"spam prob {spam_prob:.1%}")
+            col2.metric("Linear SVM", labels[svm_pred])
+            col3.metric("Voting ensemble", labels[vote_pred])
+
+            # Linear SVM had the best test accuracy in this project.
+            final = labels[svm_pred]
+            if final == "Spam":
+                st.error(f"Final prediction (Linear SVM): **{final}**")
+            else:
+                st.success(f"Final prediction (Linear SVM): **{final}**")
+
             st.caption("Cleaned text: " + (cleaned[:200] if cleaned else "(empty)"))
         except Exception as exc:
             st.error(f"Classification failed: {exc}")

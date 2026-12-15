@@ -9,5 +9,7 @@
     "Logistic Regression": 0.9796650717703349,
     "Linear SVM": 0.9856459330143541,
     "Voting ensemble (bonus)": 0.9808612440191388
-  }
+  },
+  "feature_extraction": "TF-IDF (unigram, sklearn default settings)",
+  "notes": "Tuned C on validation; kept TF-IDF config that performed best on this split."
 }

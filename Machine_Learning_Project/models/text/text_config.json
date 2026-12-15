@@ -6,5 +6,5 @@
   ],
   "random_state": 42,
   "split": "70/15/15 stratified",
-  "feature_type": "TF-IDF"
+  "feature_type": "TF-IDF (unigram, sklearn default settings)"
 }
