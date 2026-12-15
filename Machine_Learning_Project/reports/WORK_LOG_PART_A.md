@@ -21,7 +21,7 @@ approach (feature parsing, brand/torque engineering, imputation + scaling + one-
 | Train/validation/test split | 70% / 15% / 15% (4,848 / 1,039 / 1,039), `random_state=42`, no overlap. |
 | Linear Regression and KNN Regressor | Both trained on the exact same prepared features and split. |
 | Tune at least one hyperparameter on validation | KNN `n_neighbors` (1-31) and `weights` (uniform/distance) selected by validation RMSE. |
-| Test metrics MAE, RMSE, R² | Computed once for both models after all decisions; `results/test_comparison.csv`. |
+| Test metrics MAE, RMSE, R^2 | Computed once for both models after all decisions; `results/test_comparison.csv`. |
 | Predicted vs Actual plot per model | Two PNGs in `part_a_numerical/results/plots/`. |
 | Save trained model and predict in GUI | `models/numerical/` holds both models, the preprocessor and config; `gui/pages/numerical_page.py` loads them without retraining. |
 
@@ -34,7 +34,7 @@ approach (feature parsing, brand/torque engineering, imputation + scaling + one-
   ~638k), so the task is continuous regression.
 * 1,202 exact duplicate rows are removed **before** splitting (a row-level operation that does not
   use the target), leaving 6,926 usable rows.
-* Missing values: `mileage` 221, `engine` 221, `max_power` 215, `torque` 222, `seats` 221 — all
+* Missing values: `mileage` 221, `engine` 221, `max_power` 215, `torque` 222, `seats` 221 - all
   imputed from training statistics only.
 
 ## 3. Steps in each notebook
@@ -55,7 +55,7 @@ Built a `ColumnTransformer` (median + StandardScaler; most-frequent + OneHotEnco
 Final feature count: **2,190** columns (8 numeric + categorical one-hot expansions).
 
 ### 03_modeling_evaluation.ipynb
-1. Fitted Linear Regression and printed validation MAE/RMSE/R².
+1. Fitted Linear Regression and printed validation MAE/RMSE/R^2.
 2. Tuned KNN over k = 1, 3, 5, 7, 11, 15, 21, 31 x uniform/distance on validation RMSE; saved the
    full table and a tuning curve. Best: **k=31, distance**.
 3. Refit KNN with the chosen settings; scored **both** models once on the test set and saved the
@@ -78,14 +78,14 @@ Full 16-row table: `part_a_numerical/results/knn_validation.csv`; curve: `plots/
 
 ### Final test set (1,039 unseen cars)
 
-| Model | MAE | RMSE | R² |
+| Model | MAE | RMSE | R^2 |
 | --- | --- | --- | --- |
 | **KNN Regressor** | 94,243 | **227,328** | **0.8048** |
 | Linear Regression | **92,867** | 229,372 | 0.8012 |
 
 ### Comparison and discussion
 
-* The two models are essentially tied: KNN is marginally better on RMSE and R² (large errors are
+* The two models are essentially tied: KNN is marginally better on RMSE and R^2 (large errors are
   penalized less), while Linear Regression has the lower MAE (better on typical errors). The
   difference is small enough that both are reasonable choices; selecting KNN by validation RMSE
   gave a slightly better test RMSE, which is consistent.

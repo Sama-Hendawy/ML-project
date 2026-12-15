@@ -67,7 +67,7 @@ Sanity-checked shapes and that training features have mean ~0 and std ~1.
 
 ### Notebook 03 - Models, tuning and evaluation
 1. **Logistic Regression (Sama):** `C` in 0.0001...100, `solver="lbfgs"`, `max_iter=1000`; best
-   validation accuracy 0.6560 at both 0.0001 and 0.001 — tie broken toward the smaller value,
+   validation accuracy 0.6560 at both 0.0001 and 0.001 - tie broken toward the smaller value,
    so **C=0.0001**, refit on training only.
 2. **KNN (Andrew):** grid over k = 1...21, weights = uniform/distance, metric = cosine/Euclidean.
    **k=21, distance, cosine** gave the best validation accuracy 0.6933 (Euclidean's best was
@@ -151,7 +151,7 @@ All CSVs and PNGs are under `part_b_images_3classes/results/`.
 * **KNN narrowly beats Logistic Regression here** (0.6383 vs 0.6303; macro F1 0.6284 vs 0.6263).
   With only three, visually distinct classes, cosine KNN's local votes are reliable; the larger
   `k=21` with distance weighting smooths over noisy HOG bins. The models are within one point of
-  each other, so both are valid — the difference is not large enough to claim one is fundamentally
+  each other, so both are valid - the difference is not large enough to claim one is fundamentally
   better on this dataset.
 * **Mistakes:** KNN's largest confusion is rose -> tulip (35 images); Logistic Regression's is
   sunflower -> tulip (29). Tulip is the largest class and has the best recall (0.750 for KNN);

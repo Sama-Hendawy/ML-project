@@ -22,7 +22,7 @@ untouched in `part_b_images/` and `part_b_images_3classes/`.
 | `member3.ipynb` (other team) | 0.7909 | dandelion/sunflower/tulip | reference point |
 
 After refining the tuning grid and adding a Linear SVM comparison, our best result is **0.7909**
-test accuracy / 0.7876 macro F1 — exactly the same level as the other team and well above 0.75.
+test accuracy / 0.7876 macro F1 - exactly the same level as the other team and well above 0.75.
 
 ## 2. What the other notebook does differently (concepts, not copied code)
 
@@ -33,7 +33,7 @@ Logistic Regression. The gains come from the input pipeline:
 2. **Much richer descriptors** (~12,068 values): HOG at two cell scales, colour histograms in a
    4x4 spatial grid, global colour histograms, colour moments, LBP texture and a foreground-mask
    descriptor. Our basic versions used only 1,796 values (one HOG scale + two colour histograms).
-3. **4x training augmentation**: original, horizontal flip and +-12 degree rotations — validation
+3. **4x training augmentation**: original, horizontal flip and +-12 degree rotations - validation
    and test images are *not* augmented.
 4. **Small `C`** (strong L2 regularization) for the high-dimensional features.
 
@@ -115,16 +115,16 @@ is flat over a broad range, so strong regularization matters more than the exact
 | tulip | 12 | 11 | **125** |
 
 Sunflower is the hardest class (F1 0.735) because it is confused with dandelion in both
-directions (22 + 14 errors) — both are yellow flowers. Tulip is strongest (F1 0.825).
+directions (22 + 14 errors) - both are yellow flowers. Tulip is strongest (F1 0.825).
 
 ## 6. Discussion
 
 * **Why accuracy rose from ~0.64 to 0.79:** the biggest factor is descriptor richness plus the
-  80% centre crop — the model now sees petal texture (two-scale HOG + LBP) and spatial colour
+  80% centre crop - the model now sees petal texture (two-scale HOG + LBP) and spatial colour
   patterns instead of background-dominated pixels. Augmentation adds 3 extra views of every
   training flower, which regularizes the linear model further. Strong L2 (`C=1e-4`) prevents
   overfitting to 12,068 correlated columns.
-* **Comparison with the other team:** 0.7909 vs 0.7909 — the same level. The Linear SVM uses the
+* **Comparison with the other team:** 0.7909 vs 0.7909 - the same level. The Linear SVM uses the
   same features and split as our LR, so the comparison is fair; the remaining differences from the
   other team are only random variation in splits/augmentation.
 * **Trade-off:** this pipeline is ~7x heavier in features and 4x heavier in training rows than the

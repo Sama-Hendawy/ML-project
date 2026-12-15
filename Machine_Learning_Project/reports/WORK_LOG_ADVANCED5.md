@@ -1,7 +1,7 @@
 # Part B - Enhanced 5-class pipeline (all flowers)
 
 > **Academic-integrity note.** The ideas here (centre crop, richer descriptors, training-only
-> augmentation) were understood from another team's notebook and implemented independently — no
+> augmentation) were understood from another team's notebook and implemented independently - no
 > code was copied. Section 8 of the PDF forbids copying another team's work and requires that you
 > can explain every line yourself. Review this material before committing it.
 
@@ -66,12 +66,12 @@ Saved: `models/images_advanced5/logistic_regression.pkl`, `linear_svm.pkl`, `sca
 * **The enhanced pipeline raises 5-class LR accuracy from 0.5108 to 0.6898** (+17.9 points)
   with the exact same dataset, split seed and evaluation protocol. The gain comes from the 80%
   centre crop, 12,068 descriptors (two-scale HOG + spatial colour + LBP + foreground mask) and
-  4x training augmentation — exactly the same changes that helped the 3-class version.
+  4x training augmentation - exactly the same changes that helped the 3-class version.
 * **The hinge-loss SGD SVM is clearly worse (0.6219)** than LR here. Its validation accuracy was
   also lower (~0.605 vs 0.647), so this is not a surprise; the fast SGD optimizer did not converge
   fully on 12k correlated features. It is retained as an honest bonus comparison, not as the
   recommended model.
-* **Daisy remains the hardest class** (F1 0.591, recall 0.522) — it is confused with dandelion,
+* **Daisy remains the hardest class** (F1 0.591, recall 0.522) - it is confused with dandelion,
   the same ambiguity that motivated the 3-class versions. Dandelion and sunflower are the
   strongest (F1 0.742 and 0.748). This explains why removing daisy/dandelion gave such a large
   accuracy jump in the 3-class experiments.
