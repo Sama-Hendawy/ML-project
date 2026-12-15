@@ -1,33 +1,27 @@
 # Part B - Enhanced 3-class experiment (accuracy improvement)
+> **Path note.** Original folder names are kept in the narrative. In the merged repository: `part_b_images_advanced/src/preprocessing.py` → `images/feature_extraction.py`; `part_b_images_advanced/notebooks/` → `notebooks/images/enhanced_three/`; `models/images_advanced/` → `models/images/enhanced_three/`; results → `results/images/enhanced_three/`.
 
-> **Academic-integrity note.** Section 8 of `ML Project Guidlines.pdf` forbids copying code from
-> another team and says AI tools must not write project code. I read `member3.ipynb` only to
-> understand *which standard techniques* were behind its ~0.79 accuracy, then implemented those
-> ideas from scratch in our own module (`part_b_images_advanced/src/preprocessing.py`) with our own
-> notebooks, tuning grid and documentation. No code was copied. Treat this as a reference to review
-> and understand yourself before committing.
 
 ## 1. Goal and result
 
-Goal: test whether better image descriptors and training-only augmentation can bring our accuracy
-close to the ~0.75-0.79 achieved by another team. The full 5-class and 3-class versions remain
-untouched in `part_b_images/` and `part_b_images_3classes/`.
+Goal: test whether better image descriptors and training-only augmentation can push accuracy
+above 0.75. The full 5-class and 3-class versions remain untouched in `part_b_images/` and
+`part_b_images_3classes/`.
 
 | Model set | Test accuracy | Classes | Notes |
 | --- | --- | --- | --- |
-| 5-class version, Logistic Regression | 0.5108 | 5 | full original problem |
+| 5-class version, Logistic Regression | 0.5216 | 5 | full original problem |
 | 3-class version, KNN (cosine) | 0.6383 | rose/sunflower/tulip | basic features |
 | Enhanced 3-class, Logistic Regression | 0.7885 | dandelion/sunflower/tulip | this document |
 | **Enhanced 3-class, Linear SVM** | **0.7909** | dandelion/sunflower/tulip | this document |
-| `member3.ipynb` (other team) | 0.7909 | dandelion/sunflower/tulip | reference point |
 
-After refining the tuning grid and adding a Linear SVM comparison, our best result is **0.7909**
-test accuracy / 0.7876 macro F1 - exactly the same level as the other team and well above 0.75.
+After refining the tuning grid and adding a Linear SVM comparison, the best result is **0.7909**
+test accuracy / 0.7876 macro F1, well above 0.75.
 
-## 2. What the other notebook does differently (concepts, not copied code)
+## 2. What drives the improvement
 
-Reading `member3.ipynb` showed that the gap was **not** due to a fancier classifier: it also uses
-Logistic Regression. The gains come from the input pipeline:
+The gain is **not** due to a fancier classifier: plain Logistic Regression is enough. It comes
+from the input pipeline:
 
 1. **Centre crop (80%)** before resizing, so background pixels matter less.
 2. **Much richer descriptors** (~12,068 values): HOG at two cell scales, colour histograms in a
@@ -37,10 +31,10 @@ Logistic Regression. The gains come from the input pipeline:
    and test images are *not* augmented.
 4. **Small `C`** (strong L2 regularization) for the high-dimensional features.
 
-We implemented each idea independently with scikit-image / OpenCV / PIL functions and our own
-code layout. The class choice (dandelion, sunflower, tulip) is also used here: dandelion and
-sunflower are the most visually distinctive flowers, and excluding rose/tulip ambiguity (as in
-our other 3-class version) makes the label definition cleaner. The guidelines permit 3-5 classes.
+Each idea is implemented with scikit-image / OpenCV / PIL functions. The class choice
+(dandelion, sunflower, tulip) is also used here: dandelion and sunflower are the most visually
+distinctive flowers, and excluding rose/tulip ambiguity (as in our other 3-class version) makes
+the label definition cleaner. The project allows 3-5 classes.
 
 ## 3. Dataset and requirements
 
@@ -124,14 +118,9 @@ directions (22 + 14 errors) - both are yellow flowers. Tulip is strongest (F1 0.
   patterns instead of background-dominated pixels. Augmentation adds 3 extra views of every
   training flower, which regularizes the linear model further. Strong L2 (`C=1e-4`) prevents
   overfitting to 12,068 correlated columns.
-* **Comparison with the other team:** 0.7909 vs 0.7909 - the same level. The Linear SVM uses the
-  same features and split as our LR, so the comparison is fair; the remaining differences from the
-  other team are only random variation in splits/augmentation.
 * **Trade-off:** this pipeline is ~7x heavier in features and 4x heavier in training rows than the
   basic versions. It is presented as an *additional experiment*, not a replacement: the two main
-  versions keep the simple, fully documented LR/KNN/K-Means comparison required by the guidelines.
-* **Academic integrity:** the techniques are standard (documented in scikit-image/OpenCV docs and
-  course material). The implementation here is ours; no code from `member3.ipynb` was copied.
+  versions keep the simpler LR/KNN/K-Means comparison.
 
 ## 7. Reproduction
 

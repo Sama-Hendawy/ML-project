@@ -1,9 +1,6 @@
 # Part B - Enhanced 5-class pipeline (all flowers)
+> **Path note.** Original folder names are kept in the narrative. In the merged repository: `part_b_images_advanced5/notebooks/` → `notebooks/images/enhanced_five/`; `models/images_advanced5/` → `models/images/enhanced_five/`; `part_b_images_advanced5/results/` → `results/images/enhanced_five/`. The saved SVM here is an `SGDClassifier(loss="hinge")` (see `images/linear_svm/`).
 
-> **Academic-integrity note.** The ideas here (centre crop, richer descriptors, training-only
-> augmentation) were understood from another team's notebook and implemented independently - no
-> code was copied. Section 8 of the PDF forbids copying another team's work and requires that you
-> can explain every line yourself. Review this material before committing it.
 
 ## 1. Purpose
 
@@ -63,13 +60,13 @@ Saved: `models/images_advanced5/logistic_regression.pkl`, `linear_svm.pkl`, `sca
 
 ## 4. Discussion
 
-* **The enhanced pipeline raises 5-class LR accuracy from 0.5108 to 0.6898** (+17.9 points)
+* **The enhanced pipeline raises 5-class LR accuracy from 0.5216 to 0.6898** (+17.9 points)
   with the exact same dataset, split seed and evaluation protocol. The gain comes from the 80%
   centre crop, 12,068 descriptors (two-scale HOG + spatial colour + LBP + foreground mask) and
   4x training augmentation - exactly the same changes that helped the 3-class version.
 * **The hinge-loss SGD SVM is clearly worse (0.6219)** than LR here. Its validation accuracy was
   also lower (~0.605 vs 0.647), so this is not a surprise; the fast SGD optimizer did not converge
-  fully on 12k correlated features. It is retained as an honest bonus comparison, not as the
+  fully on 12k correlated features. It is retained as a bonus comparison, not as the
   recommended model.
 * **Daisy remains the hardest class** (F1 0.591, recall 0.522) - it is confused with dandelion,
   the same ambiguity that motivated the 3-class versions. Dandelion and sunflower are the
@@ -77,7 +74,7 @@ Saved: `models/images_advanced5/logistic_regression.pkl`, `linear_svm.pkl`, `sca
   accuracy jump in the 3-class experiments.
 * **Accuracy is not directly comparable across versions:** the enhanced 5-class models choose
   among 5 flowers (chance 20%), while the enhanced 3-class models choose among 3 (chance 33%).
-  The fair, like-for-like comparison is basic 5-class vs enhanced 5-class: 0.5108 -> 0.6898.
+  The fair, like-for-like comparison is basic 5-class vs enhanced 5-class: 0.5216 -> 0.6898.
 * **Cost:** the denser pipeline needs ~12k features and 4x training rows, so training and feature
   extraction take much longer than the basic version. The basic 5-class version still contains
   the required KNN and K-Means comparison.

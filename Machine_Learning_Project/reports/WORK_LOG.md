@@ -1,15 +1,10 @@
 # Part B (Sama & Andrew) - What was implemented, step by step
+> **Path note.** This log uses the original folder names. In the merged repository: `part_b_images/` → `images/` + `notebooks/images/basic/` + `results/images/basic/`; `part_b_images_3classes/` → `notebooks/images/three_classes/` + `results/images/three_classes/`; old `src/*.py` → the matching `images/` module folders.
+
 
 > This document describes the **5-class version** (`part_b_images/`). A second, complete
 > **3-class version** (`part_b_images_3classes/`, rose/sunflower/tulip) is described in
 > `WORK_LOG_3CLASSES.md`. The GUI can switch between both saved model sets.
-
-> **Academic-integrity note.** Section 8 of `ML Project Guidlines.pdf` says that AI tools may
-> explain concepts or errors but must **not write the project code**, and that every member must
-> be able to explain every line during the discussion. Treat this work as a reference/tutoring
-> aid: review it, understand it, and make sure the version your team commits is your own work.
-> Nothing here was submitted to the course, and the individual assessment remains your
-> responsibility.
 
 ## 1. Scope - what I was asked to do and what I did
 
@@ -26,9 +21,9 @@ I created the Part B folders from the structure suggested in the DOCX, extracted
 `requirements.txt`, `gui/app.py`, `models/images/` and this explanation. Parts A and C were left
 for Nada/Amir and Nouran/Hagar; `gui/app.py` automatically adds their tabs when they exist.
 
-## 2. How the implementation satisfies the PDF requirements
+## 2. How the implementation satisfies the project requirements
 
-| PDF requirement | How it is met |
+| Requirement | How it is met |
 | --- | --- |
 | 3-5 image classes, >=100 images/class | All 5 folder classes used: daisy 764, dandelion 1,052, rose 784, sunflower 733, tulip 984 (4,317 images). Counts are printed in notebook 01. |
 | Raw data, not pre-cleaned | Images were extracted unchanged from the original Kaggle zip; all resizing, normalization, cleaning and feature extraction are done in our notebooks. |

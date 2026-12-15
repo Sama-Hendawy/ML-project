@@ -3,6 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+.pytest_cache/
+*.egg-info/
+build/
+dist/
 # Large raw image dataset and regenerated image features are not stored in git.
 data/images/raw/flowers/
 data/images/processed/

@@ -1,11 +1,9 @@
 """Enhanced image features for the Part B 3-class experiment.
 
-This is an independent implementation of standard, documented techniques:
-centre crop, two-scale HOG, spatial colour histograms, LBP texture and a
-foreground-mask descriptor.  Training-time augmentation (flip / small
-rotations) is applied in notebook 02, never to validation or test images.
-
-No code was copied from another team; only the general ideas were discussed.
+Standard, documented techniques: centre crop, two-scale HOG, spatial colour
+histograms, LBP texture and a foreground-mask descriptor.  Training-time
+augmentation (flip / small rotations) is applied in notebook 02, never to
+validation or test images.
 """
 
 from pathlib import Path

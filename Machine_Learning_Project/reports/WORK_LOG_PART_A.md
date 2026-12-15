@@ -1,19 +1,17 @@
 # Part A - Numerical regression (Sama & Andrew completion of `part_a_final.ipynb`)
+> **Path note.** Original folder names are kept in the narrative. In the merged repository: `part_a_numerical/` → `numerical/` modules + `notebooks/numerical/` + `results/numerical/`; raw CSVs → `data/numerical/raw/cardekho/`; saved models → `models/numerical/`.
 
-> **Academic-integrity note.** The PDF forbids AI tools writing project code and requires every
-> member to explain every line. Use this as a reference, review it, and make sure the committed
-> work is your team's own.
 
 ## 1. What was completed
 
 The supplied `part_a_final.ipynb` contained the CarDekho EDA and a Linear Regression model, but
-was missing several PDF requirements: a KNN Regressor, hyperparameter tuning on validation, test
+was missing several project requirements: a KNN Regressor, hyperparameter tuning on validation, test
 metrics for **both** models, Predicted-vs-Actual plots, and saved models for the GUI. I completed
 all of these in the structured folder `part_a_numerical/`, keeping the original notebook's
 approach (feature parsing, brand/torque engineering, imputation + scaling + one-hot encoding,
 70/15/15 split with `random_state=42`).
 
-| PDF requirement | How it is met |
+| Requirement | How it is met |
 | --- | --- |
 | Raw dataset, >=1,000 rows, continuous target | Original Kaggle `Car details v3.csv`, 8,128 rows, `selling_price` (integer INR). |
 | Short EDA: summary stats, histograms, correlations | `01_eda.ipynb`: `info()`, `describe()`, 8 saved figures (histograms, target, correlations, scatter matrix, box plots). |

@@ -6,13 +6,18 @@ from pathlib import Path
 import streamlit as st
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(HERE))
 
 st.set_page_config(page_title="Machine Learning Project", layout="wide")
 st.title("Machine Learning Project - Model Demo")
 
-from pages import image_page, numerical_page, text_page  # noqa: E402
+try:
+    from pages import image_page, numerical_page, text_page
+except ModuleNotFoundError:
+    # Support `streamlit run gui/app.py` from a plain checkout without
+    # `pip install -e .`; an installed package needs neither path tweak.
+    sys.path.insert(0, str(HERE.parent))
+    sys.path.insert(0, str(HERE))
+    from pages import image_page, numerical_page, text_page  # noqa: E402
 
 tabs = st.tabs([
     "Numerical regression (Part A)",

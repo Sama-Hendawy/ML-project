@@ -3,6 +3,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# Single source of truth for comparison tables (re-exported for older imports).
+from evaluation.comparison import comparison_table  # noqa: E402,F401
+
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -66,20 +70,6 @@ def plot_confusion_matrix(cm, class_names, title, ax=None, path=None):
     if path is not None:
         fig.savefig(path, dpi=150, bbox_inches="tight")
     return fig
-
-
-def comparison_table(results):
-    """results: dict model_name -> metrics dictionary from evaluate_classifier."""
-    return pd.DataFrame(
-        {
-            name: {
-                "test_accuracy": metrics["accuracy"],
-                "macro_f1": metrics["macro_f1"],
-                "weighted_f1": metrics["weighted_f1"],
-            }
-            for name, metrics in results.items()
-        }
-    ).T.sort_values("test_accuracy", ascending=False)
 
 
 def regression_metrics(y_true, y_pred):

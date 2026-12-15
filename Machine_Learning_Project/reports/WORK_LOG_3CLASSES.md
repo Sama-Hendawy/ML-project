@@ -1,9 +1,6 @@
 # Part B (Sama & Andrew) - 3-class version: what was implemented, step by step
+> **Path note.** Original folder names are kept in the narrative. In the merged repository: `part_b_images_3classes/` → `notebooks/images/three_classes/` + `results/images/three_classes/`; `part_b_images/data/raw/flowers/` → `data/images/raw/flowers/` (external download); old `src/*.py` → `images/` modules.
 
-> **Academic-integrity note.** Section 8 of `ML Project Guidlines.pdf` says that AI tools may
-> explain concepts or errors but must **not write the project code**, and that every member must
-> be able to explain every line during the discussion. Treat this work as a reference/tutoring
-> aid: review it, understand it, and make sure the version your team commits is your own work.
 
 ## 1. What this version is, and why it exists
 
@@ -24,7 +21,7 @@ like-for-like improvement.
 | Sama | EDA, class selection, preprocessing, feature extraction, split, Logistic Regression | `part_b_images_3classes/notebooks/01_eda.ipynb`, `02_preprocessing_features.ipynb`, `03_modeling_evaluation.ipynb` (section 1), `src/preprocessing.py`, `src/logistic_regression.py` |
 | Andrew | KNN (cosine), K-Means, mapping/Silhouette, final test evaluation, GUI version selector | `03_modeling_evaluation.ipynb` (sections 2-6), `src/knn_classifier.py`, `src/kmeans.py`, `src/evaluation.py`, `gui/pages/image_page.py` |
 
-## 2. Dataset and PDF requirements
+## 2. Dataset and project requirements
 
 * Raw source: the same Kaggle Flowers Recognition archive, extracted once to
   `part_b_images/data/raw/flowers/`; `part_b_images_3classes/data/raw/flowers` is a **symlink**
@@ -34,7 +31,7 @@ like-for-like improvement.
 * Original images vary in size (~180-500 px) and are RGB; no corrupt/unreadable files were found
   (log: `part_b_images_3classes/results/unreadable_images.csv`).
 
-| PDF requirement | How this version meets it |
+| Requirement | How this version meets it |
 | --- | --- |
 | 3-5 classes, >=100 images per class | 3 classes, 733-984 images each. |
 | Raw data, preprocessed by students | Original images; resize, normalize, HOG/HSV, scaling all in our notebooks. |

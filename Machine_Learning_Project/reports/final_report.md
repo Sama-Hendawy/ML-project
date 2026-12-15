@@ -45,8 +45,8 @@ scored once at the end.
 | Linear Regression | Plain OLS (no hyperparameters) | `LinearRegression()` | baseline |
 | KNN Regressor | k = 1, 3, 5, 7, 11, 15, 21, 31 x weights = uniform, distance | **k=31, distance** | lowest validation RMSE (192,149) |
 
-Full validation table: `part_a_numerical/results/knn_validation.csv`; tuning curve:
-`part_a_numerical/results/plots/knn_tuning.png`.
+Full validation table: `results/numerical/knn_validation.csv`; tuning curve:
+`results/numerical/plots/knn_tuning.png`.
 
 ## 4. Results on the test set
 
@@ -56,8 +56,9 @@ Full validation table: `part_a_numerical/results/knn_validation.csv`; tuning cur
 | **KNN Regressor** | 94,243 | **227,328** | **0.8048** |
 
 Predicted vs Actual plots (one per model):
-`part_a_numerical/results/plots/predicted_vs_actual_linear_regression.png` and
-`.../predicted_vs_actual_knn_regressor.png`. Both show the expected fan shape for expensive cars.
+`results/numerical/plots/predicted_vs_actual_linear_regression.png` and
+`results/numerical/plots/predicted_vs_actual_knn_regressor.png`. Both show the expected fan shape
+for expensive cars.
 
 ## 5. Comparison and discussion
 
@@ -138,7 +139,7 @@ Confusion matrices: `results/images/basic/plots/confusion_*.png`.
 
 ## 5. Comparison and discussion
 
-Logistic Regression beats KNN narrowly on the full problem (0.5108 vs 0.4923): strong L2
+Logistic Regression beats KNN narrowly on the full problem (0.5216 vs 0.4985): strong L2
 regularization suppresses noisy HOG bins, whereas KNN's local votes are affected by the
 curse of dimensionality. Switching KNN from Euclidean to **cosine** distance was decisive -
 it raised validation accuracy from 0.3765 to 0.4877 because descriptor direction matters more
@@ -211,15 +212,17 @@ on legitimate mail are worse than a few missed spam messages).
 `gui/app.py` renders three tabs: **Part A** (numerical), **Part B** (image, with an
 auto-detect option and four saved model sets), **Part C** (text). Every tab loads saved objects from `models/`
 and does not retrain. The image tab also shows the selected model classes/reference accuracy and a clear prediction result.
-The GUI can run using the saved models; the raw/processed image data is also in place for rerunning notebooks or regenerating features:
+The GUI runs from the saved models in `models/` and does not need the image dataset. To rerun the
+image notebooks or regenerate features, first download the Flowers Recognition dataset into
+`data/images/raw/flowers/` (see `README.md` / `scripts/download_data.py`):
 
 ```bash
 pip install -r requirements.txt
 streamlit run gui/app.py
 ```
 
-Screenshots of each tab making a prediction should be captured from the running app by the team
-before submission (the Streamlit URL is printed in the terminal, usually `http://localhost:8501`).
+Screenshots of each tab making a prediction can be captured from the running app
+(the Streamlit URL is printed in the terminal, usually `http://localhost:8501`).
 
 # Contribution table
 
@@ -232,6 +235,3 @@ before submission (the Streamlit URL is printed in the terminal, usually `http:/
 | Nouran | Part C: text EDA, cleaning, TF-IDF, Logistic Regression |
 | Hagar | Part C: Linear SVM, tuning, evaluation, comparison |
 | All | GUI integration, repository structure, final discussion preparation |
-
-**Academic integrity:** all work must be reviewed and understood line by line by the submitting
-students; AI tools were used only as a reference, and no code was copied from another team.

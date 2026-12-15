@@ -23,6 +23,16 @@ def _missing_files(model_dir, names):
     return [name for name in names if not (model_dir / name).exists()]
 
 
+def _reference_accuracy(info):
+    """Best saved test accuracy of a model set (dict for basic, float for enhanced)."""
+    acc = info.get("test_accuracy")
+    if isinstance(acc, dict):
+        return max((float(v) for v in acc.values()), default=0.0)
+    if isinstance(acc, (int, float)):
+        return float(acc)
+    return 0.0
+
+
 @st.cache_resource
 def load_assets(version):
     model_dir = MODEL_DIRS[version]
@@ -142,7 +152,11 @@ def render():
             st.caption(f"Saved test accuracy (reference): {acc_text}")
         st.caption("For best results, use a clear close-up photo of a flower that belongs to this model's classes.")
     else:
-        st.caption("Auto mode runs the available saved image models and picks the most confident prediction (prefers the more accurate 3-class enhanced model when confident).")
+        st.caption(
+            "Auto mode runs every saved model set and recommends the result from the set with "
+            "the best saved test accuracy; LR confidence only breaks ties. Class sets differ "
+            "between versions - check the 'class_set' column before using a prediction."
+        )
 
     uploaded = st.file_uploader("Choose a flower image", type=["jpg", "jpeg", "png"])
     if uploaded is None:
@@ -161,23 +175,24 @@ def render():
         conf_local = float(np.max(proba_local))
         row = {
             "version": version_name,
-            "classes": ", ".join(classes_obj),
+            "class_set": ", ".join(classes_obj),
             "LR prediction": pred_lr_local,
             "LR confidence": conf_local,
         }
+        # Saved test accuracy is the primary ranking signal; LR confidence only
+        # breaks ties (the SVM has no calibrated probabilities).
+        ranking = _reference_accuracy(info_obj) + 0.001 * conf_local
         if info_obj.get("enhanced"):
             pred_svm_local = classes_obj[int(assets_obj["svm"].predict(X_local)[0])]
             row["SVM prediction"] = pred_svm_local
             row["recommended"] = pred_svm_local
-            # use LR confidence as score; SVM has no calibrated probas
-            row["_score"] = conf_local + (0.02 if pred_svm_local == pred_lr_local else 0.0)
         else:
             pred_knn_local = classes_obj[int(assets_obj["knn"].predict(X_local)[0])]
             row["KNN prediction"] = pred_knn_local
             cluster = int(assets_obj["kmeans"].predict(X_local)[0])
             row["KMeans prediction"] = classes_obj[assets_obj["mapping"][cluster]]
             row["recommended"] = pred_knn_local
-            row["_score"] = conf_local
+        row["_score"] = ranking
         return row, classes_obj, proba_local
 
     if st.button("Predict", type="primary"):
@@ -185,21 +200,22 @@ def render():
             if version == AUTO_OPTION:
                 rows = []
                 best = None
-                best_proba = None
-                best_classes = None
                 for v in available:
                     a = load_assets(v)
                     row, cls_local, proba_local = _predict_one(v, a)
                     rows.append(row)
-                    # prefer enhanced_three when reasonably confident
-                    score = row["_score"] + (0.05 if "enhanced_three" in str(MODEL_DIRS.get(v, "")) else 0.0)
-                    if best is None or score > best["score"]:
-                        best = {"row": row, "score": score, "classes": cls_local, "proba": proba_local}
+                    if best is None or row["_score"] > best["_score"]:
+                        best = {"row": row, "_score": row["_score"],
+                                "classes": cls_local, "proba": proba_local}
                 if best is None:
                     st.error("No model could be loaded for prediction.")
                     return
                 row = best["row"]
-                st.success(f"Auto prediction: **{row['recommended']}** (from {row['version']})")
+                st.success(
+                    f"Auto prediction: **{row['recommended']}** (from {row['version']}, "
+                    f"classes: {row['class_set']})"
+                )
+                rows.sort(key=lambda r: r["_score"], reverse=True)
                 show = pd.DataFrame([{k: v for k, v in r.items() if not k.startswith('_')} for r in rows]).copy()
                 if "LR confidence" in show.columns:
                     show["LR confidence"] = show["LR confidence"].map(lambda x: f"{float(x):.1%}" if isinstance(x, (int, float)) else x)

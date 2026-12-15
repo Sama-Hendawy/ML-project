@@ -4,6 +4,7 @@ The raw CSV is used as released.  All parsing, encoding, imputation and scaling
 is performed here / in the notebooks, fitted on the training split only.
 """
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -35,14 +36,13 @@ def parse_number(text):
 
 
 def re_search(text):
-    import re
+    """Return the first numeric substring (kept as a small compatibility helper)."""
     found = re.search(r"(\d+\.?\d*)", text)
     return found.group(1) if found else None
 
 
 def torque_to_features(torque):
     """Return (torque in Nm, rpm) parsed from the free-text torque column."""
-    import re
     if pd.isna(torque):
         return np.nan, np.nan
     text = str(torque).lower().replace(",", "").strip()
@@ -58,9 +58,13 @@ def torque_to_features(torque):
     return value, float(rpm.group(1)) if rpm else np.nan
 
 
-def prepare_features(frame):
-    """Feature engineering shared by the notebooks and the GUI."""
-    cars = frame.drop_duplicates().copy()
+def prepare_features(frame, drop_duplicates=True):
+    """Feature engineering shared by the notebooks and the GUI.
+
+    ``drop_duplicates`` is explicit so callers decide whether rows are removed
+    (the notebooks deduplicate the raw CSV once, before splitting).
+    """
+    cars = frame.drop_duplicates().copy() if drop_duplicates else frame.copy()
 
     cars["mileage_unit"] = cars["mileage"].astype(str).str.extract(
         r"(kmpl|km/kg)", expand=False

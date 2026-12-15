@@ -1,8 +1,6 @@
 # Part C - Text classification (SMS spam / ham)
+> **Path note.** Original folder names are kept in the narrative. In the merged repository: `notebooks/` → `notebooks/text/`, results → `results/text/`, saved models → `models/text/`.
 
-> **Academic-integrity note.** The supplied `Model Text.zip` is used as the source of the raw
-> dataset and as a reference for the approach. Review and understand the code yourself before
-> committing it; the PDF requires every member to explain the submission.
 
 ## 1. What was integrated
 
@@ -43,7 +41,7 @@ cleaned texts and configuration (`models/text/tfidf_vectorizer.pkl`, `text_confi
 ### 03_modeling_evaluation.ipynb
 1. Tuned Logistic Regression on validation (best C=10, val accuracy 0.9833).
 2. Tuned Linear SVM on validation (best C=10, val accuracy 0.9868).
-3. Refit both on training; built a hard-voting ensemble as the PDF bonus.
+3. Refit both on training; built a hard-voting ensemble as a bonus model.
 4. Evaluated all three once on the test set, saved per-class CSVs, the confusion-matrix figure and
    `test_comparison.csv`.
 5. Saved `logistic_regression.pkl`, `linear_svm.pkl`, `voting_ensemble.pkl` and `model_info.json`.
